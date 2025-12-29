@@ -1,2 +1,3 @@
-Analyze the repository and suggest improvements.
-Respond clearly and concisely.
+Refactor the project structure.
+List any problems you see.
+Suggest improvements.
