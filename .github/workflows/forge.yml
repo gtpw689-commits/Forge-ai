@@ -1,0 +1,44 @@
+name: Forge AI (On Demand)
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Task for Forge AI"
+        required: true
+        default: "Read prompts/task.txt and act on it."
+
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Forge AI
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+          pip install --upgrade pip
+          pip install forge-ai
+
+      - name: Show task
+        run: |
+          echo "Forge task:"
+          echo "${{ github.event.inputs.task }}"
+
+      - name: Run Forge AI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          source venv/bin/activate
+          echo "=== PROMPT FILE ==="
+          cat prompts/task.txt
+          echo "=== RUNNING FORGE ==="
+          forge run "$(cat prompts/task.txt)"
